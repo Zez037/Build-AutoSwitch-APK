@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">AutoSwitch</string>
+    <string name="accessibility_description">Переключает ByeDPI для YouTube и Happ для Telegram.</string>
+</resources>
