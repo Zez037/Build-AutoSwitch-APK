@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -25,10 +25,17 @@ jobs:
           gradle-version: "8.9"
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: AutoSwitch-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+      - name: Publish APK as public release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: autoswitch-build-${{ github.run_number }}
+          name: AutoSwitch build ${{ github.run_number }}
+          files: app/build/outputs/apk/debug/*.apk
+          make_latest: true
