@@ -1,4 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries>
+        <package android:name="com.google.android.youtube" />
+        <package android:name="org.telegram.messenger" />
+        <package android:name="io.github.dovecoteescapee.byedpi" />
+        <package android:name="com.happproxy" />
+        <package android:name="su.happ.proxyutility" />
+    </queries>
     <application
         android:allowBackup="false"
         android:label="AutoSwitch"
